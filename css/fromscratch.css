@@ -1,0 +1,95 @@
+/* Custom styles */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: whitesmoke;
+    color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+h1,
+h2,
+h3 {
+    color: #1f2a37;
+    line-height: 1.2;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 0.3rem;
+}
+
+a {
+    color: #0066cc;
+}
+
+a:hover {
+    color: #004a94;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.intro {
+    text-align: center;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 0.5rem 1.5rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.video,
+.tableau {
+    display: block;
+    border: 0;
+}
+
+.video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.graph-scroll {
+    overflow-x: auto;
+}
+
+.tableau {
+    width: 1100px;
+    height: 1030px;
+    margin: 0 auto;
+}
+
+/* Let the graph section be wider than the text column */
+#graph {
+    width: min(1150px, calc(100vw - 2rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cleanup Dash</title>
+    <style>
+        body { margin: 0; padding: 1.5rem; background: #f5f5f5; color: #1f2a37; font-family: Arial, Helvetica, sans-serif; text-align: center; }
+        .stats { display: flex; justify-content: center; gap: 2rem; font-size: 1.2rem; margin-bottom: 1rem; }
+        #room { position: relative; max-width: 600px; height: 400px; margin: 0 auto 1rem; background: #fff; border: 3px solid #1f2a37; border-radius: 12px; overflow: hidden; }
+        .mess { position: absolute; width: 56px; height: 56px; font-size: 2rem; border: 0; background: transparent; cursor: pointer; }
+        #start { padding: 0.7rem 1.6rem; font-size: 1rem; color: #fff; background: #0066cc; border: 0; border-radius: 6px; cursor: pointer; }
+        #start:disabled { background: #6b7280; cursor: default; }
+        a { color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h1>Cleanup Dash</h1>
+    <p>Click each mess to clean it up. If 8 messes pile up, the room is trashed.</p>
+    <div class="stats">
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Time: <strong id="time">30</strong></span>
+        <span>Best: <strong id="best">0</strong></span>
+    </div>
+    <div id="room"></div>
+    <p id="message" aria-live="polite">Press Start when you are ready.</p>
+    <button id="start" type="button">Start</button>
+    <p><a href="index.html">Back to my resume</a> | <a href="fromscratch.html">Visit my sand dunes page</a></p>
+
+    <script>
+        const room = document.getElementById('room');
+        const start = document.getElementById('start');
+        const show = (id, value) => document.getElementById(id).textContent = value;
+        const icons = ['🧦', '🍕', '🥤', '🍌', '📰', '🗑️'];
+        let score, time, best = 0, clock, spawner;
+
+        function addMess() {
+            const mess = document.createElement('button');
+            mess.type = 'button';
+            mess.className = 'mess';
+            mess.setAttribute('aria-label', 'Clean up mess');
+            mess.textContent = icons[Math.floor(Math.random() * icons.length)];
+            mess.style.left = Math.random() * (room.clientWidth - 56) + 'px';
+            mess.style.top = Math.random() * (room.clientHeight - 56) + 'px';
+            mess.onclick = () => {
+                mess.remove();
+                show('score', ++score);
+            };
+            room.appendChild(mess);
+            if (room.children.length >= 8) {
+                end('The room is trashed!');
+                return;
+            }
+            // Messes appear faster as time runs out
+            spawner = setTimeout(addMess, 300 + time * 20);
+        }
+
+        function end(reason) {
+            clearInterval(clock);
+            clearTimeout(spawner);
+            room.querySelectorAll('.mess').forEach(m => m.disabled = true);
+            best = Math.max(best, score);
+            show('best', best);
+            show('message', reason + ' You cleaned ' + score + (score === 1 ? ' mess.' : ' messes.'));
+            start.disabled = false;
+            start.textContent = 'Play again';
+        }
+
+        start.onclick = () => {
+            score = 0;
+            time = 30;
+            room.innerHTML = '';
+            show('score', score);
+            show('time', time);
+            show('message', 'Go!');
+            start.disabled = true;
+            clock = setInterval(() => {
+                show('time', --time);
+                if (time === 0) end("Time's up!");
+            }, 1000);
+            addMess();
+        };
+    </script>
+</body>
+</html>
