@@ -7,8 +7,11 @@
     <style>
         body { margin: 0; padding: 1.5rem; background: #f5f5f5; color: #1f2a37; font-family: Arial, Helvetica, sans-serif; text-align: center; }
         .stats { display: flex; justify-content: center; gap: 2rem; font-size: 1.2rem; margin-bottom: 1rem; }
-        #room { position: relative; max-width: 600px; height: 400px; margin: 0 auto 1rem; background: #fff; border: 3px solid #1f2a37; border-radius: 12px; overflow: hidden; }
-        .mess { position: absolute; width: 56px; height: 56px; font-size: 2rem; border: 0; background: transparent; cursor: pointer; }
+        #room { position: relative; max-width: 600px; height: 400px; margin: 0 auto 1rem; background: #ffe8b8 url('assets/img/cartoon-room.svg') center / cover no-repeat; border: 3px solid #1f2a37; border-radius: 12px; overflow: hidden; }
+.item { position: absolute; width: 64px; height: 64px; font-size: 2.4rem; line-height: 1; padding: 0; border: 3px solid #1f2a37; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 rgba(31, 42, 55, 0.5); cursor: pointer; }
+        .item:hover { transform: scale(1.1); }
+        .decoy { border-color: #c0392b; border-style: dashed; }
+        .power { background: #fff3a8; box-shadow: 0 0 12px 4px #ffd93d; }
         #start { padding: 0.7rem 1.6rem; font-size: 1rem; color: #fff; background: #0066cc; border: 0; border-radius: 6px; cursor: pointer; }
         #start:disabled { background: #6b7280; cursor: default; }
         a { color: #0066cc; }
@@ -16,7 +19,7 @@
 </head>
 <body>
     <h1>Cleanup Dash</h1>
-    <p>Click each mess to clean it up. If 8 messes pile up, the room is trashed.</p>
+    <p>Click each mess to clean it up. If 8 messes pile up, the room is trashed. Don't click the 🐶 🧸 🎁 🪴 (-1), and grab a 🧹 or 🧼 to clear every mess at once!</p>
     <div class="stats">
         <span>Score: <strong id="score">0</strong></span>
         <span>Time: <strong id="time">30</strong></span>
@@ -32,33 +35,65 @@
         const start = document.getElementById('start');
         const show = (id, value) => document.getElementById(id).textContent = value;
         const icons = ['🧦', '🍕', '🥤', '🍌', '📰', '🗑️'];
+        const decoys = ['🐶', '🧸', '🎁', '🪴'];
+        const powerups = ['🧹', '🧼'];
         let score, time, best = 0, clock, spawner;
 
-        function addMess() {
-            const mess = document.createElement('button');
-            mess.type = 'button';
-            mess.className = 'mess';
-            mess.setAttribute('aria-label', 'Clean up mess');
-            mess.textContent = icons[Math.floor(Math.random() * icons.length)];
-            mess.style.left = Math.random() * (room.clientWidth - 56) + 'px';
-            mess.style.top = Math.random() * (room.clientHeight - 56) + 'px';
-            mess.onclick = () => {
-                mess.remove();
-                show('score', ++score);
-            };
-            room.appendChild(mess);
-            if (room.children.length >= 8) {
-                end('The room is trashed!');
-                return;
+        const pick = list => list[Math.floor(Math.random() * list.length)];
+        const setScore = value => show('score', score = Math.max(0, value));
+
+        function place(icon, type, label, lifetime) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'item ' + type;
+            item.setAttribute('aria-label', label);
+            item.textContent = icon;
+            item.style.left = Math.random() * (room.clientWidth - 64) + 'px';
+            item.style.top = Math.random() * (room.clientHeight - 64) + 'px';
+            if (lifetime) setTimeout(() => item.remove(), lifetime);
+            room.appendChild(item);
+            return item;
+        }
+
+        function addItem() {
+            const roll = Math.random();
+            if (roll < 0.15) {
+                // Decoy: not a mess, costs a point if clicked
+                const decoy = place(pick(decoys), 'decoy', "Don't click: not a mess", 2000);
+                decoy.onclick = () => {
+                    decoy.remove();
+                    setScore(score - 1);
+                    show('message', 'Oops, that was not a mess! -1');
+                };
+            } else if (roll < 0.22) {
+                // Power-up: cleans every mess on screen
+                const power = place(pick(powerups), 'power', 'Clear all messes', 3000);
+                power.onclick = () => {
+                    const messes = room.querySelectorAll('.mess');
+                    messes.forEach(m => m.remove());
+                    power.remove();
+                    setScore(score + messes.length);
+                    show('message', 'Squeaky clean! Cleared ' + messes.length + (messes.length === 1 ? ' mess.' : ' messes.'));
+                };
+            } else {
+                const mess = place(pick(icons), 'mess', 'Clean up mess');
+                mess.onclick = () => {
+                    mess.remove();
+                    setScore(score + 1);
+                };
+                if (room.querySelectorAll('.mess').length >= 8) {
+                    end('The room is trashed!');
+                    return;
+                }
             }
-            // Messes appear faster as time runs out
-            spawner = setTimeout(addMess, 300 + time * 20);
+            // Items appear faster as time runs out
+            spawner = setTimeout(addItem, 300 + time * 20);
         }
 
         function end(reason) {
             clearInterval(clock);
             clearTimeout(spawner);
-            room.querySelectorAll('.mess').forEach(m => m.disabled = true);
+            room.querySelectorAll('.item').forEach(m => m.disabled = true);
             best = Math.max(best, score);
             show('best', best);
             show('message', reason + ' You cleaned ' + score + (score === 1 ? ' mess.' : ' messes.'));
@@ -78,7 +113,7 @@
                 show('time', --time);
                 if (time === 0) end("Time's up!");
             }, 1000);
-            addMess();
+            addItem();
         };
     </script>
 </body>

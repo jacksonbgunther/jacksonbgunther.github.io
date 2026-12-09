@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+  <!-- Wall -->
+  <rect width="600" height="400" fill="#ffe8b8"/>
+  <!-- Wall stripes -->
+  <g fill="#fcdca0">
+    <rect x="0" width="40" height="260"/><rect x="80" width="40" height="260"/><rect x="160" width="40" height="260"/>
+    <rect x="240" width="40" height="260"/><rect x="320" width="40" height="260"/><rect x="400" width="40" height="260"/>
+    <rect x="480" width="40" height="260"/><rect x="560" width="40" height="260"/>
+  </g>
+  <!-- Baseboard -->
+  <rect y="250" width="600" height="14" fill="#fff" stroke="#1f2a37" stroke-width="3"/>
+  <!-- Floor -->
+  <rect y="264" width="600" height="136" fill="#d9a066"/>
+  <g stroke="#b97f46" stroke-width="3">
+    <line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="340" x2="600" y2="340"/><line x1="0" y1="375" x2="600" y2="375"/>
+    <line x1="90" y1="264" x2="90" y2="300"/><line x1="250" y1="264" x2="250" y2="300"/><line x1="430" y1="264" x2="430" y2="300"/>
+    <line x1="160" y1="300" x2="160" y2="340"/><line x1="340" y1="300" x2="340" y2="340"/><line x1="520" y1="300" x2="520" y2="340"/>
+    <line x1="60" y1="340" x2="60" y2="375"/><line x1="230" y1="340" x2="230" y2="375"/><line x1="410" y1="340" x2="410" y2="375"/><line x1="560" y1="340" x2="560" y2="375"/>
+  </g>
+  <!-- Rug -->
+  <ellipse cx="300" cy="330" rx="190" ry="45" fill="#e4572e" stroke="#1f2a37" stroke-width="4"/>
+  <ellipse cx="300" cy="330" rx="150" ry="33" fill="#f7a072" stroke="#1f2a37" stroke-width="3"/>
+  <ellipse cx="300" cy="330" rx="105" ry="22" fill="#e4572e"/>
+  <!-- Window -->
+  <rect x="55" y="45" width="120" height="130" rx="6" fill="#9fd8f5" stroke="#1f2a37" stroke-width="5"/>
+  <line x1="115" y1="45" x2="115" y2="175" stroke="#1f2a37" stroke-width="5"/>
+  <line x1="55" y1="110" x2="175" y2="110" stroke="#1f2a37" stroke-width="5"/>
+  <circle cx="145" cy="75" r="14" fill="#ffd93d"/>
+  <path d="M65 160 q15-18 32 0 q14-14 22 0" fill="#fff" opacity=".85"/>
+  <rect x="45" y="170" width="140" height="12" rx="3" fill="#fff" stroke="#1f2a37" stroke-width="4"/>
+  <!-- Picture frame -->
+  <rect x="250" y="55" width="100" height="75" fill="#fff" stroke="#1f2a37" stroke-width="5"/>
+  <rect x="260" y="65" width="80" height="55" fill="#bde5a8"/>
+  <path d="M260 120 l25-30 l18 18 l15-14 l22 26z" fill="#6bbf59" stroke="#1f2a37" stroke-width="2"/>
+  <circle cx="322" cy="82" r="8" fill="#ffd93d"/>
+  <!-- Shelf with books and plant -->
+  <rect x="420" y="130" width="140" height="10" fill="#8a5a2b" stroke="#1f2a37" stroke-width="4"/>
+  <rect x="432" y="90" width="16" height="40" fill="#e4572e" stroke="#1f2a37" stroke-width="3"/>
+  <rect x="450" y="98" width="14" height="32" fill="#3a86ff" stroke="#1f2a37" stroke-width="3"/>
+  <rect x="466" y="86" width="18" height="44" fill="#6bbf59" stroke="#1f2a37" stroke-width="3"/>
+  <path d="M510 130 l-4-24 h28 l-4 24z" fill="#c8553d" stroke="#1f2a37" stroke-width="3"/>
+  <path d="M520 106 q-14-26-4-34 q8 14 4 34 M520 106 q14-24 26-26 q-6 16-26 26" fill="#6bbf59" stroke="#1f2a37" stroke-width="3"/>
+  <!-- Lamp -->
+  <path d="M570 250 v-60" stroke="#1f2a37" stroke-width="6"/>
+  <path d="M550 190 l10-34 h20 l10 34z" fill="#ffd93d" stroke="#1f2a37" stroke-width="4"/>
+  <ellipse cx="570" cy="252" rx="16" ry="5" fill="#1f2a37"/>
+</svg>
